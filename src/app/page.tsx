@@ -23,6 +23,7 @@ import { Input } from '@/components/ui/input';
 import { cn } from '@/lib/utils';
 import { useAuth } from '@/context/AuthContext';
 import { isLoginEnabled } from '@/lib/firebase';
+import { track } from '@/lib/track';
 import { FREE_PHOTO_ANALYSES, photoAnalysesLeft, recordPhotoAnalysis } from '@/lib/free-analyses';
 import { useUI } from '@/context/UIContext';
 import { useUserPreferences } from '@/context/UserPreferencesContext';
@@ -160,6 +161,7 @@ export default function OutfitGeneratorPage() {
   const canFinishSetup = photoAnalysesLeft(closetItems.length) >= Math.max(0, 5 - closetItems.length);
 
   const handleTryFirst = () => {
+    track('try_first');
     sessionStorage.setItem('onboardingComplete', 'true');
     setShowOnboarding(false);
     setTimeout(() => document.getElementById('occasion')?.focus(), 300);
@@ -202,11 +204,14 @@ export default function OutfitGeneratorPage() {
       });
       if ('error' in result) {
         setError(result.error);
+        track('outfit_failed');
       } else {
         setOutfitIdea(result);
+        track('outfit_generated', { source: useGeneralIdeas ? 'general' : 'closet' });
       }
     } catch (e) {
       setError('Could not reach the server. Please check your connection and try again.');
+      track('outfit_failed');
       console.error(e);
     } finally {
       setLoading(false);
@@ -248,6 +253,7 @@ export default function OutfitGeneratorPage() {
 
   const handleSaveInspiration = () => {
     if (currentOutfit) {
+      track('outfit_saved');
       addInspirationItem({
         description: currentOutfit.outfitDescription,
         items: suggestedItems,
@@ -430,6 +436,8 @@ export default function OutfitGeneratorPage() {
         return;
       }
       recordPhotoAnalysis(closetItems.length);
+      track('photo_added');
+      if (onboardingStep === 6) track('setup_completed'); // step 6 is the last of the five photos
 
       addClosetItem({
         photoDataUri: newPreview,

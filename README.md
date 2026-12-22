@@ -103,6 +103,7 @@ OOTD uses Google's Gemini models, called only from the app's server.
 - No accounts and no database: your photos, their tags, your saved outfits and your free-analysis count stay in your own browser.
 - Each photo is sent to Google's Gemini API to be tagged. The app uses Gemini's free tier, under which Google may use what is sent to improve its products, so please photograph clothes only.
 - Your location (or the city you type) is used only to look up the weather from Open-Meteo, and is not stored.
+- Visits are counted with Umami, which sets no cookies. It records page views and which actions are completed, never photos, tags or anything typed. Opening the site once with `?notrack` opts a browser out.
 - To delete everything, remove items in the app or clear this site's data in your browser.
 
 Full details: [privacy page](https://ootdt11.netlify.app/privacy).

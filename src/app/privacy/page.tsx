@@ -45,10 +45,23 @@ export default function PrivacyPage() {
       </section>
 
       <section className="space-y-2">
+        <h2 className="font-headline text-2xl font-semibold">Counting visits</h2>
+        <p>
+          To learn how many people use OOTD, we use Umami, an analytics service that sets no
+          cookies. It records page views, general details such as country, browser and device type,
+          and which actions people complete (for example, that an outfit was generated). It never
+          receives your photos, your clothing tags or anything you type. If your browser sends
+          &quot;Do Not Track&quot;, you are not counted.
+        </p>
+      </section>
+
+      <section className="space-y-2">
         <h2 className="font-headline text-2xl font-semibold">Deleting your data</h2>
         <p>
           Remove items on the My Closet page and outfits on the Inspiration page, or clear this
-          site&apos;s data in your browser settings. That deletes everything the app has kept.
+          site&apos;s data in your browser settings. That deletes everything the app has kept in
+          your browser. The anonymous visit counts stay with Umami; they are not linked to your name,
+          photos or closet.
         </p>
       </section>
     </div>

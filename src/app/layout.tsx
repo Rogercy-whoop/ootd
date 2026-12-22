@@ -8,6 +8,7 @@ import { Toaster } from "@/components/ui/toaster"
 import { UIProvider } from '@/context/UIContext';
 import { UserPreferencesProvider } from '@/context/UserPreferencesContext';
 import { ErrorBoundary } from '@/components/ErrorBoundary';
+import { Analytics } from '@/components/Analytics';
 
 export const metadata: Metadata = {
   title: {
@@ -53,6 +54,7 @@ export default function RootLayout({
           </UserPreferencesProvider>
         </AuthProvider>
         </ErrorBoundary>
+        <Analytics />
       </body>
     </html>
   );

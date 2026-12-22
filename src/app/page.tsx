@@ -103,7 +103,9 @@ export default function OutfitGeneratorPage() {
           }
           
           setLocationError(errorMessage);
-        }
+        },
+        // Some phones never answer (e.g. where Google's location service is blocked).
+        { timeout: 10000, maximumAge: 10 * 60 * 1000 }
       );
     } else {
       setLocationError('Geolocation is not supported by this browser.');
@@ -824,7 +826,7 @@ export default function OutfitGeneratorPage() {
             </Alert>
           )}
           
-          <Button onClick={handleGenerate} disabled={loading || (!location && !locationError)} className="w-full text-lg py-6 font-headline">
+          <Button onClick={handleGenerate} disabled={loading} className="w-full text-lg py-6 font-headline">
             {loading ? 'Styling...' : 'Generate Outfit'}
           </Button>
 

@@ -22,6 +22,7 @@ import { cn } from '@/lib/utils';
 import { useUI } from '@/context/UIContext';
 import { useUserPreferences } from '@/context/UserPreferencesContext';
 import { useAuth } from '@/context/AuthContext';
+import { track } from '@/lib/track';
 import { FREE_PHOTO_ANALYSES, photoAnalysesLeft, recordPhotoAnalysis } from '@/lib/free-analyses';
 
 // Free closets hold this many items (the onboarding asks for exactly this many).
@@ -197,6 +198,7 @@ export default function ClosetPage() {
         return;
       }
       recordPhotoAnalysis(closetItems.length);
+      track('photo_added');
 
       await addClosetItem({
         photoDataUri: newPreview,

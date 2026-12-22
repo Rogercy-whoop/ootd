@@ -8,6 +8,8 @@
 [build.environment]
   NODE_VERSION = "22"
   NEXT_TELEMETRY_DISABLED = "1"
+  # Public ID (visible in every visitor's browser). Counts visits to the live site only.
+  NEXT_PUBLIC_UMAMI_WEBSITE_ID = "e17c9678-bc15-4080-b8fc-685a510b4991"
 
 [[plugins]]
   package = "@netlify/plugin-nextjs"
